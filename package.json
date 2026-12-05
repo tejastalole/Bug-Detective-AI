@@ -1,0 +1,82 @@
+{
+  "name": "bug-detective-ai",
+  "displayName": "Bug Detective AI",
+  "description": "Groq-powered AI coding assistant for VS Code",
+  "version": "1.0.0",
+  "publisher": "tejas-talole",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "AI",
+    "Other"
+  ],
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "bugDetective",
+          "title": "Bug Detective AI",
+          "icon": "media/icon.svg"
+        }
+      ]
+    },
+    "views": {
+      "bugDetective": [
+        {
+          "id": "bugDetective.chatView",
+          "name": "AI Coding Assistant",
+          "type": "webview"
+        }
+      ]
+    },
+    "commands": [
+      {
+        "command": "bugDetective.openChat",
+        "title": "Bug Detective AI: Open Chat"
+      },
+      {
+        "command": "bugDetective.setApiKey",
+        "title": "Bug Detective AI: Set Groq API Key"
+      },
+      {
+        "command": "bugDetective.reviewWorkspace",
+        "title": "Bug Detective AI: Review Workspace"
+      }
+    ],
+    "configuration": {
+      "title": "Bug Detective AI",
+      "properties": {
+        "bugDetective.model": {
+          "type": "string",
+          "default": "openai/gpt-oss-20b"
+        },
+        "bugDetective.maxContextFiles": {
+          "type": "number",
+          "default": 12,
+          "minimum": 1,
+          "maximum": 40
+        },
+        "bugDetective.allowTerminalCommands": {
+          "type": "boolean",
+          "default": false
+        }
+      }
+    }
+  },
+  "scripts": {
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "vscode:prepublish": "npm run compile"
+  },
+  "devDependencies": {
+    "@types/node": "^20.11.0",
+    "@types/vscode": "^1.85.0",
+    "typescript": "^5.3.3"
+  },
+  "icon": "media/icon.png"
+}

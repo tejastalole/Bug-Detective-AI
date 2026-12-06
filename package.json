@@ -2,7 +2,7 @@
   "name": "bug-detective-ai",
   "displayName": "Bug Detective AI",
   "description": "Groq-powered AI coding assistant for VS Code",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "publisher": "tejas-talole",
   "engines": {
     "vscode": "^1.85.0"
@@ -17,7 +17,7 @@
   "main": "./out/extension.js",
   "contributes": {
     "viewsContainers": {
-      "activitybar": [
+      "secondarySidebar": [
         {
           "id": "bugDetective",
           "title": "Bug Detective AI",
